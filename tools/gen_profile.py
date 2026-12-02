@@ -49,7 +49,7 @@ GROUPS = [
     ("Display and buttons", ["driver-isf15acp4"]),
     ("Temperature, pressure, flow and gas sensors", ["driver-bmp581", "driver-mcp9700", "driver-ntc-thermistor",
                                                       "driver-sfm-flow-meter", "driver-alicat-basis2",
-                                                      "driver-fdo2"]),
+                                                      "driver-fdo2", "driver-tmp117"]),
 ]
 BUS_NAMES = {"canopen": "CANopen", "modbus": "Modbus", "onewire": "1-Wire"}
 LEVELS = {"H0": "H0 host model", "H1": "H1 bench", "H2": "H2 verified"}

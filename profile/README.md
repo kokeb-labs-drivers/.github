@@ -20,8 +20,8 @@ the same CI, reviewed independently and held to one engineering standard.
 </picture>
 
 <!-- BEGIN GENERATED: summary -->
-**23 public drivers.** 22 of 23 are at a release candidate, the rest at a full release. Language standard today: C++20.
-Hardware level: 23 at H0. Safety class: 4 passive, 9 sensing, 10 actuating.
+**24 public drivers.** All 24 are at a release candidate. Language standard today: C++20.
+Hardware level: 24 at H0. Safety class: 4 passive, 10 sensing, 10 actuating.
 <!-- END GENERATED: summary -->
 
 ## How a driver is built
@@ -120,7 +120,7 @@ build files and latest release) by [`tools/gen_profile.py`](tools/gen_profile.py
 
 | Driver | Chip or device | Bus | Standard | Latest release | Hardware | Safety class |
 | --- | --- | --- | --- | --- | --- | --- |
-| [`driver-se05x`](https://github.com/kokeb-labs-drivers/driver-se05x) | NXP EdgeLock SE05x secure elements (SE050, SE051, SE052) over I2C with T=1: keys, signatures, ECDH, attestation, secure storage, certificates and SCP03, with an easy hardware root-of-trust facade | I2C | C++20 | `none yet` | H0 host model | Passive |
+| [`driver-se05x`](https://github.com/kokeb-labs-drivers/driver-se05x) | NXP EdgeLock SE05x secure elements (SE050, SE051, SE052) over I2C with T=1: keys, signatures, ECDH, attestation, secure storage, certificates and SCP03, with an easy hardware root-of-trust facade | I2C | C++20 | `v0.1.0-rc.2` (release candidate) | H0 host model | Passive |
 
 ### Solenoid, valve and power
 
@@ -160,6 +160,7 @@ build files and latest release) by [`tools/gen_profile.py`](tools/gen_profile.py
 | [`driver-sfm-flow-meter`](https://github.com/kokeb-labs-drivers/driver-sfm-flow-meter) | Sensirion SFM family of I2C mass flow meters (SFM3000 to SFM6000D) | I2C | C++20 | `v0.1.0-rc.1` (release candidate) | H0 host model | Sensing |
 | [`driver-alicat-basis2`](https://github.com/kokeb-labs-drivers/driver-alicat-basis2) | Alicat BASIS 2 gas mass flow meters and controllers (B and BC series) over serial, with the ASCII protocol and Modbus RTU | UART, Modbus | C++20 | `v0.1.0-rc.1` (release candidate) | H0 host model | Actuating |
 | [`driver-fdo2`](https://github.com/kokeb-labs-drivers/driver-fdo2) | PyroScience FDO2 optical oxygen sensor modules on UART | UART | C++20 | `v0.1.0-rc.1` (release candidate) | H0 host model | Sensing |
+| [`driver-tmp117`](https://github.com/kokeb-labs-drivers/driver-tmp117) | Texas Instruments TMP117 high-accuracy digital temperature sensor (I2C) with alert output and EEPROM | I2C | C++20 | `v0.1.0-rc.1` (release candidate) | H0 host model | Sensing |
 <!-- END GENERATED: catalogue -->
 
 Ports for common MCU families and a shared core that joins drivers to them are coming; they are not public yet.
