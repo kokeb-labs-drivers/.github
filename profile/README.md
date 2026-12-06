@@ -8,8 +8,24 @@
 Open C++ drivers for the chips on embedded boards, one repository per chip, each one small enough to read and
 strict enough to trust. You give a driver a few functions that move bytes on your bus; it handles the chip, on any MCU.
 
-The drivers are part of [Kokeb Labs](https://github.com/kokeb-labs). They are built from one template, checked by
+![License: MIT](https://img.shields.io/badge/license-MIT-blue)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-informational)
+![MISRA C++:2023 checked](https://img.shields.io/badge/MISRA%20C%2B%2B-2023%20checked-informational)
+![Hardware level: H0](https://img.shields.io/badge/hardware%20level-H0-lightgrey)
+
+[**Request a driver**](https://github.com/kokeb-labs-drivers/driver-requests/issues/new?template=request-driver.yml) ·
+[Driver list](https://kokeb-labs.github.io/projects/#chip-drivers) ·
+[Handbook](https://kokeb-labs.github.io/handbook/) · [Portal](https://kokeb-labs.github.io/)
+
+The drivers are the product line of [Kokeb Labs](https://github.com/kokeb-labs), built from one template, checked by
 the same CI, reviewed independently and held to one engineering standard.
+
+| The Kokeb Labs family | |
+| --- | --- |
+| [Kokeb Labs Platform](https://github.com/kokeb-labs) | Handbook, CI, templates and the portal that every organisation builds on |
+| **Kokeb Labs Drivers** | You are here: chip drivers, MCU ports and the driver request tracker |
+| [Kokeb Labs Open Boards](https://github.com/kokeb-labs-open-boards) | Open boards, KiCad libraries and circuit blocks built around these drivers |
+| [Kokeb Labs HIL](https://github.com/kokeb-labs-hil) | Hardware-in-the-loop stations that test firmware on real boards (private) |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs-drivers/.github/main/profile/img/driver-layers.dark.svg">
@@ -163,8 +179,17 @@ build files and latest release) by [`tools/gen_profile.py`](tools/gen_profile.py
 | [`driver-tmp117`](https://github.com/kokeb-labs-drivers/driver-tmp117) | Texas Instruments TMP117 high-accuracy digital temperature sensor (I2C) with alert output and EEPROM | I2C | C++20 | `v0.1.0-rc.1` (release candidate) | H0 host model | Sensing |
 <!-- END GENERATED: catalogue -->
 
-Ports for common MCU families and a shared core that joins drivers to them are coming; they are not public yet.
-Until then, a driver needs only the small port class you write for your bus.
+## Ports and the core
+
+A driver reaches the bus only through a small port class. Two ready-made ports are public, each MIT licensed:
+
+| Repository | What it is |
+| --- | --- |
+| [`port-esp32`](https://github.com/kokeb-labs-drivers/port-esp32) | ESP-IDF backed implementations of the bus, GPIO, timer and RTOS interface concepts |
+| [`port-stm32`](https://github.com/kokeb-labs-drivers/port-stm32) | The same for STM32 HAL/LL |
+| [`kb-core`](https://github.com/kokeb-labs/kb-core) | The framework that joins drivers to interfaces, handlers and an RTOS layer (Kokeb Labs Platform) |
+
+For any other MCU you write the port yourself, or [ask for one](https://github.com/kokeb-labs-drivers/driver-requests/issues/new?template=request-port.yml).
 
 ## Request a driver
 
