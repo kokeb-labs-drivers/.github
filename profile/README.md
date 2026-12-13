@@ -1,21 +1,29 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/mark/mark-dark.svg">
-  <img src="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/mark/mark.svg" alt="" width="96" height="96">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/profile/banner-kokeb-labs-drivers.dark.svg">
+  <img src="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/profile/banner-kokeb-labs-drivers.svg"
+    width="100%" alt="Kokeb Labs Drivers: open C++ drivers for the chips on embedded boards.">
 </picture>
 
-# Kokeb Labs Drivers
+<p align="center">
+  <a href="https://github.com/kokeb-labs">Kokeb Labs</a> ·
+  <a href="https://github.com/kokeb-labs-platform">Platform</a> ·
+  <b>Drivers</b> ·
+  <a href="https://github.com/kokeb-labs-boards">Boards</a> ·
+  <a href="https://github.com/kokeb-labs-hil">HIL</a> ·
+  <a href="https://github.com/kokeb-labs-robotics">Robotics</a>
+</p>
 
-Open C++ drivers for the chips on embedded boards, one repository per chip, each one small enough to read and
-strict enough to trust. You give a driver a few functions that move bytes on your bus; it handles the chip, on any MCU.
+## Hello from Drivers
 
-The drivers are part of [Kokeb Labs](https://github.com/kokeb-labs). They are built from one template, checked by
-the same CI, reviewed independently and held to one engineering standard.
+Open C++ drivers for the chips on embedded boards, one repository per chip, each small enough to read and strict
+enough to trust. You give a driver a few functions that move bytes on your bus, and it is written to handle the chip
+on any MCU.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs-drivers/.github/main/profile/img/driver-layers.dark.svg">
   <img src="https://raw.githubusercontent.com/kokeb-labs-drivers/.github/main/profile/img/driver-layers.svg"
-    alt="Pipeline in which your application calls a chip driver, the driver talks to a port that moves bytes
-    on your SPI, I2C, UART or ADC bus, and the port drives the chip."
+    alt="Your application calls a chip driver, the driver talks to a port that moves bytes on your SPI, I2C,
+    UART or ADC bus, and the port drives the chip."
     width="100%">
 </picture>
 
@@ -24,68 +32,11 @@ the same CI, reviewed independently and held to one engineering standard.
 Hardware level: 24 at H0. Safety class: 4 passive, 10 sensing, 10 actuating.
 <!-- END GENERATED: summary -->
 
-## How a driver is built
+Every driver is MIT licensed, header-only, tested and fuzzed on the host, and says plainly whether it has run on
+real hardware yet.
 
-Every driver takes the same road from a request to a release. Nothing skips a step, and the claim a release makes
-about real hardware is stated as exactly as its evidence allows.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs-drivers/.github/main/profile/img/driver-pipeline.dark.svg">
-  <img src="https://raw.githubusercontent.com/kokeb-labs-drivers/.github/main/profile/img/driver-pipeline.svg"
-    alt="Pipeline from a driver request through triage, design, build, independent review, a private CI
-    rehearsal, a clean public copy, a release candidate and hardware validation to a release."
-    width="100%">
-</picture>
-
-Each request is tracked on the Driver pipeline board of [`driver-requests`](https://github.com/kokeb-labs-drivers/driver-requests),
-where its stage (requested, triaged, datasheet acquired, in design, building, in review, released) is always visible.
-
-### Hardware validation levels
-
-A driver is first tested against a model of the chip written from the datasheet. That proves the code does what its
-author understood, not what the chip does, so the level is stated per driver and never raised on opinion.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs-drivers/.github/main/profile/img/hardware-levels.dark.svg">
-  <img src="https://raw.githubusercontent.com/kokeb-labs-drivers/.github/main/profile/img/hardware-levels.svg"
-    alt="Matrix of the three hardware validation levels H0, H1 and H2 against the evidence each one needs:
-    host tests against a model, a bench rig run with kept logs, and a hardware engineer sign-off."
-    width="100%">
-</picture>
-
-- **H0, host model only.** It passes the host tests, the fuzzer and the gates against a model of the chip. It has
-  never run on the chip. Every new driver starts here.
-- **H1, bench exercised.** A defined rig with the real chip ran the driver's example, and the logs and the rig
-  description are kept.
-- **H2, hardware verified.** A hardware engineer reviewed the rig against the datasheet and signed off.
-
-A **release candidate** (`vX.Y.Z-rc.N`) is a complete, checked driver that is published so it can be tried and
-validated. It is promoted to a full release when nothing fails, or replaced by the next candidate with the fixes.
-Each driver's README says plainly which level it is at.
-
-## The standard every driver meets
-
-| | |
-| --- | --- |
-| **No surprises** | Header-only; no heap, exceptions, RTTI or virtual calls. Every call returns a result you must check |
-| **Hardware-agnostic** | No MCU headers. The bus is a port class you write once; examples for ESP32 (ESP-IDF) and the host |
-| **MISRA C++:2023 checked** | Every pull request runs the MISRA checks; each deviation is recorded with its reason |
-| **Independent safety review** | Reviewed apart from the author's own checks: datasheet conformance, fault handling, safe outputs |
-| **Tested and fuzzed** | Host tests against a protocol model of the chip; a fuzzer corrupts the chip's replies |
-| **Honest about hardware** | One validation level (H0, H1 or H2) per driver, with the evidence for it |
-| **Documented** | Datasheet-backed docs with chip pinout, block and wiring diagrams, an API reference and stated limits |
-| **MIT licensed** | Use it in open or closed products. Names, namespaces and macros follow the chip, never a brand |
-
-### Which language standard
-
-The drivers are C++20 today and are meant to move up over time. The standard is not hard-wired into the
-organization: each driver's build files state the one it needs, and the catalogue below reads it from there, so it
-always shows what the driver says now.
-
-## Drivers
-
-Grouped by function. Every cell below is generated from the driver's own repository (its description, `driver.yml`,
-build files and latest release) by [`tools/gen_profile.py`](tools/gen_profile.py), never edited by hand.
+<details>
+<summary><b>Find your chip</b>: every driver, grouped by what it does</summary>
 
 <!-- BEGIN GENERATED: catalogue -->
 ### Analog-to-digital converters
@@ -163,38 +114,36 @@ build files and latest release) by [`tools/gen_profile.py`](tools/gen_profile.py
 | [`driver-tmp117`](https://github.com/kokeb-labs-drivers/driver-tmp117) | Texas Instruments TMP117 high-accuracy digital temperature sensor (I2C) with alert output and EEPROM | I2C | C++20 | `v0.1.0-rc.1` (release candidate) | H0 host model | Sensing |
 <!-- END GENERATED: catalogue -->
 
-Ports for common MCU families and a shared core that joins drivers to them are coming; they are not public yet.
-Until then, a driver needs only the small port class you write for your bus.
+</details>
 
-## Request a driver
+**Missing a chip?** [Request a driver](https://github.com/kokeb-labs-drivers/driver-requests/issues/new?template=request-driver.yml)
+with a link to the vendor's datasheet, or add a thumbs-up to a request you want. That is the vote.
 
-Need a chip that is not listed? Open a form in [`driver-requests`](https://github.com/kokeb-labs-drivers/driver-requests):
+## The ecosystem
 
-- [Request a driver](https://github.com/kokeb-labs-drivers/driver-requests/issues/new?template=request-driver.yml)
-  for a chip that has none. One chip per request, with a link to the datasheet on the vendor's own website.
-- [Request a port or target](https://github.com/kokeb-labs-drivers/driver-requests/issues/new?template=request-port.yml)
-  for an MCU family, SDK or RTOS.
-- [Report a datasheet erratum](https://github.com/kokeb-labs-drivers/driver-requests/issues/new?template=datasheet-erratum.yml)
-  when a chip does not do what its datasheet says.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/profile/map-kokeb-labs-drivers.dark.svg">
+  <img src="https://raw.githubusercontent.com/kokeb-labs/.github/main/brand/profile/map-kokeb-labs-drivers.svg"
+    width="100%"
+    alt="Map of the Kokeb Labs ecosystem: Kokeb Labs at the centre with its standards and shared tools,
+    surrounded by Platform, Drivers, Boards, HIL and Robotics. You are here: Drivers.">
+</picture>
 
-Add a thumbs-up to a request you want; that is the vote. Simpler chips with complete public documents go first.
+## Travel the ecosystem
 
-## Contribute
-
-Read the [contributing guide](https://github.com/kokeb-labs-drivers/.github/blob/main/CONTRIBUTING.md). For a bug in
-a driver, use that driver's repository. If you can test on real hardware, say so on the request or the driver: a run
-on a bench rig is what moves a driver from H0 to H1. Every commit is signed off (`git commit -s`).
-
-## Where things live
-
-| | |
+| Organization | Come here to |
 | --- | --- |
-| [`driver-requests`](https://github.com/kokeb-labs-drivers/driver-requests) | Ask for a driver, a port or a datasheet fix; follow it on the Driver pipeline board |
-| [`driver-template`](https://github.com/kokeb-labs/driver-template) | Start a new driver: one command gives code, host tests, an ESP32 example, docs and CI |
-| [`ci-tools`](https://github.com/kokeb-labs/ci-tools) | The reusable workflows and the documentation tooling every driver uses |
-| [Handbook](https://kokeb-labs.github.io/handbook/) | Every rule for C++, CMake, docs, CI and reviews, with the check that verifies it |
-| [Kokeb Labs portal](https://kokeb-labs.github.io/) | Projects, how we build, roadmap and contributing |
+| [**Kokeb Labs**](https://github.com/kokeb-labs) | Meet us, read how we build, and start a project from our templates and tools |
+| [**Platform**](https://github.com/kokeb-labs-platform) | See the software our devices run on and the cloud that looks after them |
+| [**Drivers**](https://github.com/kokeb-labs-drivers) · *you are here* | Talk to a chip: open C++ drivers written to run on any microcontroller |
+| [**Boards**](https://github.com/kokeb-labs-boards) | Build on open hardware: development boards you can study, use and adapt |
+| [**HIL**](https://github.com/kokeb-labs-hil) | See how we test on real hardware, with benches people and agents share safely |
+| [**Robotics**](https://github.com/kokeb-labs-robotics) | Meet our tools to design, simulate and drive robots |
 
-Questions and ideas go to [Discussions](https://github.com/kokeb-labs-drivers/.github/discussions). Report
-vulnerabilities privately as the [security policy](https://github.com/kokeb-labs-drivers/.github/blob/main/SECURITY.md)
-describes, never in a public issue.
+Questions and ideas are welcome in [Discussions](https://github.com/kokeb-labs-drivers/.github/discussions).
+To help, read the [contributing guide](https://github.com/kokeb-labs-drivers/.github/blob/main/CONTRIBUTING.md).
+
+---
+
+<sub>Kokeb (ኮከብ) means "star" in Amharic. Report security problems privately, as the
+[security policy](https://github.com/kokeb-labs-drivers/.github/blob/main/SECURITY.md) says, never in a public issue.</sub>
