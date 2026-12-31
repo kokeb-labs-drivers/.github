@@ -1,2 +1,5 @@
 site_name: figures
 docs_dir: docs
+plugins:
+  - kokeb:
+      brand: 2
