@@ -40,6 +40,10 @@ signed off automatically.
 
 To fix a missing sign-off on your branch: `git rebase --signoff main`, then force-push your branch.
 
+Genuine commits of the bots listed in
+[`ci-tools`](https://github.com/kokeb-labs/ci-tools/blob/main/tools/trusted_bots/bots.json) (Dependabot) need no
+sign-off on the pull requests those bots open.
+
 ## The CI gate
 
 Every pull request must pass its repository's CI, built from the reusable workflows in
